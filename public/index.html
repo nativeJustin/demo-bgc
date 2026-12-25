@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Background Check</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="demo-badge" title="This is a demo. No data is sent or stored.">Demo · Sandbox</div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5l-8-3Zm-1.2 14.2-3.5-3.5 1.4-1.4 2.1 2.1 4.9-4.9 1.4 1.4-6.3 6.3Z"/></svg>
+      </span>
+      <span class="brand-name" data-vendor>Demo Background Check</span>
+    </div>
+    <div class="secure"><svg viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M17 9V7a5 5 0 0 0-10 0v2H5v13h14V9h-2Zm-8-2a3 3 0 0 1 6 0v2H9V7Z"/></svg> Secure</div>
+  </header>
+
+  <div class="progress" aria-hidden="true"><div class="progress-bar" id="progress"></div></div>
+
+  <main class="card">
+    <!-- 1. Welcome -->
+    <section class="step" data-step="welcome">
+      <div class="partner" id="partner-block">
+        <img id="partner-logo" alt="" hidden />
+        <span id="partner-initial" class="partner-initial" aria-hidden="true">A</span>
+      </div>
+      <h1>Hi <span data-first-name>there</span>, let's complete your background check</h1>
+      <p class="lead"><strong data-partner>Your employer</strong> partners with <span data-vendor>Demo Background Check</span> to run pre-employment screenings. It takes about 5 minutes.</p>
+      <ul class="checks">
+        <li><span class="icon">✓</span><div><strong>SSN trace</strong><small>Confirms identity and address history</small></div></li>
+        <li><span class="icon">✓</span><div><strong>National criminal search</strong><small>Plus county searches where you've lived</small></div></li>
+        <li><span class="icon">✓</span><div><strong>Motor vehicle record</strong><small>Driver's license status and history</small></div></li>
+      </ul>
+      <div class="note">You have rights under the Fair Credit Reporting Act. You'll review a disclosure and give your authorization before anything is run.</div>
+      <div class="actions"><button class="btn primary" data-next>Get started</button></div>
+    </section>
+
+    <!-- 2. Disclosure -->
+    <section class="step" data-step="disclosure" hidden>
+      <p class="eyebrow">Step 1 of 4</p>
+      <h1>Disclosure regarding background investigation</h1>
+      <p class="lead">Please read the full disclosure. Scroll to the bottom to continue.</p>
+      <div class="doc" id="disclosure-doc" tabindex="0">
+        <p><strong data-partner>Your employer</strong> ("the Company") may obtain information about you from a third party consumer reporting agency for employment purposes. Thus, you may be the subject of a "consumer report" which may include information about your character, general reputation, personal characteristics, and/or mode of living.</p>
+        <p>These reports may contain information regarding your criminal history, social security verification, motor vehicle records ("driving records"), verification of your education or employment history, or other background checks.</p>
+        <p>You have the right, upon written request made within a reasonable time, to request whether a consumer report has been run about you, and to request a copy of your report. These searches will be conducted by <span data-vendor>Demo Background Check</span>, a sample consumer reporting agency used for demonstration purposes only.</p>
+        <p>The scope of this disclosure is all-encompassing; however, allowing the Company to obtain from time to time consumer reports throughout the course of your employment to the extent permitted by law.</p>
+        <p>Please be advised that you have rights under the Fair Credit Reporting Act. A summary of those rights is available here: <a href="https://files.consumerfinance.gov/f/documents/bcfp_consumer-rights-summary_2018-09.pdf" target="_blank" rel="noopener">A Summary of Your Rights Under the Fair Credit Reporting Act</a>.</p>
+        <p class="muted">This is a sample disclosure for a product demonstration. It is not legal advice and is not a real request for a consumer report.</p>
+      </div>
+      <div class="actions">
+        <button class="btn ghost" data-back>Back</button>
+        <button class="btn primary" data-next id="disclosure-next" disabled>I've read the disclosure</button>
+      </div>
+    </section>
+
+    <!-- 3. Authorization -->
+    <section class="step" data-step="authorization" hidden>
+      <p class="eyebrow">Step 2 of 4</p>
+      <h1>Authorization</h1>
+      <p class="lead">By signing below, you authorize <strong data-partner>your employer</strong> to obtain consumer reports about you for employment purposes.</p>
+      <label class="check">
+        <input type="checkbox" id="auth-consent" />
+        <span>I acknowledge receipt of the Disclosure Regarding Background Investigation and A Summary of Your Rights Under the FCRA, and I authorize the background check.</span>
+      </label>
+      <label class="check">
+        <input type="checkbox" id="auth-copy" />
+        <span>Send me a free copy of my report (CA, MN, and OK applicants).</span>
+      </label>
+      <div class="field">
+        <label for="signature">Type your full legal name to sign</label>
+        <input id="signature" type="text" autocomplete="off" placeholder="Full legal name" />
+        <div class="sig-preview" id="sig-preview" aria-hidden="true"></div>
+        <small class="muted">Signed electronically on <span id="sig-date"></span></small>
+      </div>
+      <div class="actions">
+        <button class="btn ghost" data-back>Back</button>
+        <button class="btn primary" data-next id="auth-next" disabled>Sign and continue</button>
+      </div>
+    </section>
+
+    <!-- 4. Personal info -->
+    <section class="step" data-step="info" hidden>
+      <p class="eyebrow">Step 3 of 4</p>
+      <h1>Your information</h1>
+      <div class="banner">Demo mode: sample data is filled in. Please don't enter real personal information.</div>
+      <form id="info-form" class="grid" novalidate>
+        <div class="field"><label>First name</label><input name="first" required /></div>
+        <div class="field"><label>Last name</label><input name="last" required /></div>
+        <div class="field"><label>Date of birth</label><input name="dob" placeholder="MM/DD/YYYY" required /></div>
+        <div class="field"><label>Social Security number</label><input name="ssn" required readonly class="masked" /></div>
+        <div class="field span2"><label>Current address</label><input name="address" required /></div>
+        <div class="field"><label>Email</label><input name="email" type="email" required /></div>
+        <div class="field"><label>Phone</label><input name="phone" required /></div>
+        <div class="field"><label>Driver's license number</label><input name="dl" required /></div>
+        <div class="field"><label>License state</label><input name="dlState" required /></div>
+      </form>
+      <div class="actions">
+        <button class="btn ghost" data-back>Back</button>
+        <button class="btn primary" data-next id="info-next">Continue</button>
+      </div>
+    </section>
+
+    <!-- 5. Review -->
+    <section class="step" data-step="review" hidden>
+      <p class="eyebrow">Step 4 of 4</p>
+      <h1>Review and submit</h1>
+      <dl class="summary" id="summary"></dl>
+      <div class="summary-row"><span>Disclosure</span><span class="ok">Acknowledged</span></div>
+      <div class="summary-row"><span>Authorization</span><span class="ok" id="summary-sig">Signed</span></div>
+      <div class="actions">
+        <button class="btn ghost" data-back>Back</button>
+        <button class="btn primary" id="submit">Submit background check</button>
+      </div>
+    </section>
+
+    <!-- 6. Done -->
+    <section class="step done" data-step="done" hidden>
+      <div class="done-icon" aria-hidden="true">✓</div>
+      <h1>Background check submitted</h1>
+      <p class="lead">Thanks, <span data-first-name>there</span>. We'll email you when your report is complete, usually within 1 to 3 business days.</p>
+      <div class="order">Order ID <strong id="order-id"></strong></div>
+      <div class="next-step">
+        <strong>Next:</strong> go back to your onboarding with <span data-partner>your employer</span> and confirm you've completed this step to continue.
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    Powered by <span data-vendor>Demo Background Check</span> · Sample experience for demonstration only. No data leaves this page.
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

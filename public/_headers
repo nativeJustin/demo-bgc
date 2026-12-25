@@ -1,0 +1,4 @@
+/*
+  Content-Security-Policy: frame-ancestors *
+  X-Robots-Tag: noindex, nofollow
+  Referrer-Policy: no-referrer
