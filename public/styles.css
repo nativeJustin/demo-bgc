@@ -39,6 +39,15 @@ body {
 }
 .secure { display: flex; align-items: center; gap: 4px; color: var(--muted); font-size: 13px; }
 
+.demo-notice {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 10px 20px; background: #fef3c7; color: #78350f;
+  border-bottom: 1px solid #fcd34d; font-size: 13px; line-height: 1.45;
+}
+.demo-notice svg { flex: none; margin-top: 1px; color: #b45309; }
+.demo-notice p { margin: 0; }
+.demo-notice strong { color: #78350f; }
+
 .progress { height: 3px; background: var(--line); }
 .progress-bar { height: 100%; width: 0; background: var(--accent); transition: width .3s ease; }
 
