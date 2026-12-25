@@ -3,7 +3,8 @@
 A mock background check provider page for partner demos. An Onboarded form embeds it in an iframe from a YAML content field, so the demo needs no platform code and no Checkr or Yardstik account. Nothing is sent or stored; the page prefills obviously fake candidate data.
 
 - `public/`: the static site, served by a Cloudflare Worker with static assets (`wrangler.jsonc`).
-- `form/demo-background-check.form.yaml`: the form. The employee page embeds the site and asks the candidate to confirm completion; the employer page shows a sample report and an adjudication decision.
+- `form/demo-background-check.form.yaml`: the form template (replace `PARTNER_NAME`). `form/syncrux.form.yaml` is the version deployed to Syncrux Sandbox.
+  The form. The employee page embeds the site and asks the candidate to confirm completion; the employer page shows a sample report and an adjudication decision.
 
 ## URL parameters
 
