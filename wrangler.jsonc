@@ -1,0 +1,7 @@
+{
+  "name": "demo-bgc",
+  "compatibility_date": "2026-12-17",
+  "account_id": "d4d4691a46ddcb8fdaed0864ea39bf67",
+  "assets": { "directory": "./public" },
+  "routes": [{ "pattern": "bgc-demo.onboarded.solutions", "custom_domain": true }]
+}
