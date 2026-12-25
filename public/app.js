@@ -45,13 +45,6 @@
     }),
   );
 
-  // Disclosure: must reach the bottom
-  const doc = $("#disclosure-doc");
-  const checkScrolled = () => {
-    if (doc.scrollTop + doc.clientHeight >= doc.scrollHeight - 8) $("#disclosure-next").disabled = false;
-  };
-  doc.addEventListener("scroll", checkScrolled);
-
   // Authorization
   const sig = $("#signature");
   const updateAuth = () => {
@@ -92,7 +85,6 @@
     address: "Address", email: "Email", phone: "Phone", dl: "Driver's license", dlState: "License state",
   };
   const onEnter = (step) => {
-    if (step === "disclosure") checkScrolled();
     if (step === "review") {
       $("#summary").innerHTML = "";
       Object.keys(labels).forEach((k) => {
